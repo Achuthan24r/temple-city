@@ -1,0 +1,10 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_global-error/page.js")
+R.c("server/chunks/ssr/7c815_56ee60c6._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__40a823d3._.js")
+R.c("server/chunks/ssr/7c815_next_dist_e582498c._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__62f241e4._.js")
+R.c("server/chunks/ssr/7c815_next_dist_36baf07b._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__92088774._.js")
+R.c("server/chunks/ssr/templecity__next-internal_server_app__global-error_page_actions_77378f23.js")
+R.m(11875)
+module.exports=R.m(11875).exports

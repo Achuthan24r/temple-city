@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+    --color-saffron-50: #fff7ed;
+    --color-saffron-100: #ffedd5;
+    --color-saffron-200: #fed7aa;
+    --color-saffron-300: #fdba74;
+    --color-saffron-400: #fb923c;
+    --color-saffron-500: #f97316;
+    --color-saffron: #FF9933;
+    --color-saffron-600: #ea580c;
+    --color-saffron-700: #c2410c;
+    --color-saffron-800: #9a3412;
+    --color-saffron-900: #7c2d12;
+
+    --color-templegreen-50: #f0fdf4;
+    --color-templegreen-100: #dcfce7;
+    --color-templegreen-200: #bbf7d0;
+    --color-templegreen-300: #86efac;
+    --color-templegreen-400: #4ade80;
+    --color-templegreen-500: #22c55e;
+    --color-templegreen: #138808;
+    --color-templegreen-600: #16a34a;
+    --color-templegreen-700: #15803d;
+    --color-templegreen-800: #166534;
+    --color-templegreen-900: #14532d;
+
+    --font-outfit: var(--font-outfit), sans-serif;
+    --radius-4xl: 2rem;
+}
+
+@layer base {
+    :root {
+        --primary: #FF9933;
+        --secondary: #138808;
+        --background: #fdfdfd;
+        --foreground: #1a1a1a;
+    }
+
+    body {
+        @apply font-outfit bg-gray-50 text-gray-900 min-h-screen overflow-x-hidden;
+    }
+}
+
+@layer components {
+    .btn-saffron {
+        @apply bg-saffron text-white font-bold py-3 px-6 rounded-2xl transition-all duration-300 hover:bg-saffron/90 hover:-translate-y-1 shadow-md hover:shadow-lg flex items-center justify-center gap-2;
+    }
+
+    .btn-green {
+        @apply bg-templegreen text-white font-bold py-3 px-6 rounded-2xl transition-all duration-300 hover:bg-templegreen/90 hover:-translate-y-1 shadow-md hover:shadow-lg flex items-center justify-center gap-2;
+    }
+
+    .glass-card {
+        @apply bg-white/80 backdrop-blur-md border border-white/20 rounded-4xl shadow-xl;
+    }
+
+    .input-field {
+        @apply w-full px-5 py-3 rounded-2xl border-2 border-gray-100 focus:border-saffron focus:bg-orange-50 outline-none transition-all font-medium;
+    }
+
+    .label-text {
+        @apply text-xs font-black text-gray-500 uppercase tracking-widest mb-1 block;
+    }
+}
+
+.pulsar {
+    @apply relative rounded-full;
+}
+
+.pulsar::after {
+    content: '';
+    @apply absolute inset-0 rounded-full animate-ping opacity-20 bg-current;
+}

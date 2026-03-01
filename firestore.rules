@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User Profiles
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Waste Reports
+    match /wasteReports/{reportId} {
+      // Any authenticated user can create a report
+      allow create: if request.auth != null;
+      // Admins (or the reporter) can read reports
+      allow read: if request.auth != null;
+      // Admins only can delete/update
+      allow update, delete: if request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Reward Stats
+    match /stats/{statId} {
+      allow read: if true;
+      allow write: if request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}
